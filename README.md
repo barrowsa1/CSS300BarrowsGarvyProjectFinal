@@ -21,11 +21,9 @@ stat; Mages have mana, which contributes to their attack strength.
 ## Requirements
 
 - Java Development Kit (JDK)
-- IntelliJ IDEA (optional; command-line instructions are also provided)
+- IntelliJ IDEA
 
 ## Run the Program
-
-### IntelliJ IDEA
 
 1. Clone or download this repository and open the project folder in IntelliJ
    IDEA.
@@ -33,15 +31,6 @@ stat; Mages have mana, which contributes to their attack strength.
 3. Open `src/TeamManager.java` and run its `main` method.
 4. Ensure the program's working directory is the project root. The game reads
    and writes files under `characterData/`.
-
-### Command line
-
-From the project root, compile the source files and start the menu:
-
-```shell
-javac -d out src/Attackable.java src/BattleCharacter.java src/BattleManager.java src/Mage.java src/TeamManager.java src/Warrior.java
-java -cp out TeamManager
-```
 
 ## Menu
 
