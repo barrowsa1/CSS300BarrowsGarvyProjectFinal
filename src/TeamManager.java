@@ -346,7 +346,7 @@ public class TeamManager {
      */
     public static void saveTeam(ArrayList<BattleCharacter> teamPlayers) {
         try {
-            PrintWriter output = new PrintWriter(new FileWriter("collection.txt"));
+            PrintWriter output = new PrintWriter(new FileWriter("characterData/updatedCollection.txt"));
 
             for (int i = 0; i < teamPlayers.size(); i++) {
                 if (teamPlayers.get(i) instanceof Warrior) {
@@ -378,7 +378,7 @@ public class TeamManager {
      */
     public static void loadTeam(ArrayList<BattleCharacter> teamPlayers) {
         try {
-            Scanner input = new Scanner(new File("collection.txt"));
+            Scanner input = new Scanner(new File("characterData/collection.txt"));
 
             while (input.hasNextLine() && teamPlayers.size() < 10) {
                 String line = input.nextLine();
