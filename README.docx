@@ -1,1 +1,96 @@
+# Monster Battle Arena
 
+**CSS 300 – Programming II (Java)**  
+**Authors:** Ally Barrows and Jasmine (Jasi) Garvey
+
+## Project Description
+
+Monster Battle Arena is a Java-based game where players create and manage a team of Warriors and Mages and battle computer-controlled opponents. Each character has a name, health, attack power, and a special attribute depending on its class. Warriors have defense, while Mages have mana. Players can view their team, add and remove characters, battle opponents, save their team, and load character information from a text file. The program uses object-oriented programming concepts, including inheritance, polymorphism, an abstract superclass, and an interface. An ArrayList stores the team's characters, while file input/output and exception handling help manage saved data and invalid input.
+
+## Team Responsibilities
+
+**Jasmine (Jasi) Garvey**
+- Program entry point and menu/game flow
+- Menu display and user input handling
+- Team display
+- Character hierarchy and character classes (`BattleCharacter`, `Warrior`, and `Mage`)
+
+**Ally Barrows**
+- Battle system
+- File input/output and save/load functionality
+- Team management and ArrayList operations
+- Exception-handling support
+- Supporting program functionality
+
+Both team members contributed to the project design, testing, documentation, and GitHub collaboration.
+
+## How to Run the Program
+
+1. Install a Java Development Kit (JDK).
+2. Clone or download this GitHub repository.
+3. Open the project in IntelliJ IDEA.
+4. Open `TeamManager.java`.
+5. Run the `main()` method.
+6. Follow the menu prompts in the console.
+
+Make sure the program runs with the project root as its working directory so the file paths in the `characterData` folder can be found.
+
+## Character File Format
+
+The input file uses the following pipe-separated format:
+
+```text
+TYPE|Name|Health|AttackPower|ExtraField
+```
+
+- **TYPE:** WARRIOR or MAGE
+- **Name:** Character name
+- **Health:** Character health value
+- **AttackPower:** Character attack power
+- **ExtraField:** Defense for a Warrior or mana for a Mage
+
+Example:
+
+```text
+WARRIOR|Ava|120|25|10
+MAGE|Thomas|100|30|15
+MAGE|Jake|98|20|37
+```
+
+The program checks the file format and character values when loading data. Invalid records are reported rather than added to the team.
+
+## Testing
+
+The following test cases can be used to verify the program:
+
+| Test Case | Expected Result |
+|---|---|
+| Start the game | Game opens and displays the menu. |
+| Run a battle | A selected character battles a randomly generated opponent, and the result is displayed. |
+| Enter valid menu input | The selected menu option runs. |
+| Enter invalid menu input | An error message appears, and the program prompts again. |
+| Add a team member | A valid character is added to the ArrayList. |
+| Add an invalid character | Invalid information is rejected, and the user is prompted again. |
+| Add more than 10 characters | The program prevents additional characters from being added. |
+| Remove a team member | The matching character is removed from the ArrayList. |
+| Remove a character that does not exist | A not-found message is displayed. |
+| Display team members | The current team information is displayed. |
+| Save the team | Team information is written to `updatedCollection.txt`. |
+| Load the team | Valid character records are added from `collection.txt`. |
+| Load invalid file data | Invalid records are detected and reported. |
+| Load when the team reaches 10 characters | No more than 10 characters are added. |
+| Complete the game | The program exits with a closing message. |
+| Play through the entire game | The program completes without unexpected errors. |
+
+## Technologies and Concepts
+
+- Java
+- IntelliJ IDEA
+- GitHub
+- Object-oriented programming
+- Abstract classes and inheritance
+- Polymorphism
+- Interfaces
+- ArrayLists
+- File input/output
+- Exception handling
