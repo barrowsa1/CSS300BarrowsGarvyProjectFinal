@@ -50,11 +50,14 @@ public class Mage extends BattleCharacter implements Attackable{
 
     /**
      * Method Name: attack()
-     * Description:
+     * Description: This method combines the mage's character power and mana
+     * and stores the result before returning the mage's attack strength.
+     * @return mageAttackStrength which is the mage's combined attack strength.
      */
     @Override
-    public void attack(){
-
+    public int attack(){
+        int mageAttackStrength = getCharacterPower() + getCharacterMana();
+        return mageAttackStrength;
     }
 
 

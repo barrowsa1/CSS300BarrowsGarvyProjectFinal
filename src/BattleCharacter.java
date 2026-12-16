@@ -95,4 +95,14 @@ public abstract class BattleCharacter {
         return characterPower;
     }
 
+    /**
+     * Method name: setCharacterHealth()
+     * Description: This method changes the character's health after a battle
+     * turn or after the character has been defeated.
+     * @param characterHealth is the new health value for the battle character.
+     */
+    public void setCharacterHealth(int characterHealth){
+        this.characterHealth = characterHealth;
+    }
+
 }

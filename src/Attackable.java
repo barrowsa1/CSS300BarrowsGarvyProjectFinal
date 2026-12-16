@@ -4,5 +4,5 @@
  * that is implemented by the Warrior and Mage classes.
  */
 public interface Attackable{
-    public void attack();
+    public int attack();
 }

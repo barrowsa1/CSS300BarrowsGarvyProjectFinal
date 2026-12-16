@@ -50,11 +50,13 @@ public class Warrior extends BattleCharacter implements Attackable{
 
     /**
      * Method Name: attack()
-     * Description:
+     * Description: This method returns the warrior's attack strength,
+     * which is based on the warrior's character power.
+     * @return characterPower which is the warrior's attack strength.
      */
     @Override
-    public void attack(){
-
+    public int attack(){
+        return getCharacterPower();
     }
 
 
