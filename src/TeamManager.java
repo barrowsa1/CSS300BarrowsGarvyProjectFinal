@@ -88,7 +88,7 @@ public class Main{
 
         //If the user enters 6, they have broken out of the while loop and
         //the program displays this closing message before terminating
-        System.out.println("Thank you for using the Music Collection Organizer!");
+        System.out.println("Thank you for using the Monster Battle Arena!");
     }
 
 
@@ -196,106 +196,47 @@ public class Main{
         int mana;
 
 
-
-        //Here the program asks the user for the character type.
-        System.out.print("Enter the character type (WARRIOR or MAGE): ");
-        type = scanner.nextLine();
-        type = type.toUpperCase();
-
-        //Here the program uses a while loop for input validation.
-        while (!type.equals("WARRIOR") && !type.equals("MAGE")) {
-            System.out.print("Please enter a valid character type. (WARRIOR or MAGE): ");
+        if (teamPlayers.size() < 10) {
+            //Here the program asks the user for the character type.
+            System.out.print("Enter the character type (WARRIOR or MAGE): ");
             type = scanner.nextLine();
             type = type.toUpperCase();
-        }
 
-        //Here the program asks the user for the character name.
-        System.out.print("Enter the character name: ");
-        name = scanner.nextLine();
+            //Here the program uses a while loop for input validation.
+            while (!type.equals("WARRIOR") && !type.equals("MAGE")) {
+                System.out.print("Please enter a valid character type. (WARRIOR or MAGE): ");
+                type = scanner.nextLine();
+                type = type.toUpperCase();
+            }
 
-
-        //Here the program uses a while loop for input validation.
-        while (name.trim().isEmpty()) {
-            System.out.print("Please enter a valid name (not empty space): ");
+            //Here the program asks the user for the character name.
+            System.out.print("Enter the character name: ");
             name = scanner.nextLine();
-        }
 
-        //Here the program asks the user for the character's health level
-        System.out.print("Enter the character's health level (0 - 120): ");
 
-        //Here the program uses a try and catch statement for input validation.
-        boolean validLevel = false;
-
-        while (validLevel == false) {
-            try {
-                health = scanner.nextInt();
-
-                if ((health > 0) && (health < 121)) {
-                    validLevel = true;
-                }
-                else {
-                    System.out.print("Please enter a valid health level between (0 - 120): ");
-                }
-            }
-            catch (InputMismatchException exception) {
-                System.out.print("Please enter a valid health level between (0 - 120): ");
-                scanner.nextLine();
+            //Here the program uses a while loop for input validation.
+            while (name.trim().isEmpty()) {
+                System.out.print("Please enter a valid name (not empty space): ");
+                name = scanner.nextLine();
             }
 
-        }
+            //Here the program asks the user for the character's health level
+            System.out.print("Enter the character's health level (0 - 120): ");
 
-        scanner.nextLine();
-
-        //Here the program asks the user for the character's health level
-        System.out.print("Enter the character's attack power (0 - 120): ");
-
-        //Here the program uses a try and catch statement for input validation.
-        boolean validPower = false;
-
-        while (validLevel == false) {
-            try {
-                power = scanner.nextInt();
-
-                if ((power > 0) && (power < 121)) {
-                    validPower = true;
-                }
-                else {
-                    System.out.print("Please enter a valid attack power between (0 - 120): ");
-                }
-            }
-            catch (InputMismatchException exception) {
-                System.out.print("Please enter a valid attack power between (0 - 120): ");
-                scanner.nextLine();
-            }
-
-        }
-
-        scanner.nextLine();
-
-
-        //Here the program uses an if else statement to determine what additional
-        // BattleCharacter type information needs to be gathered from the user that
-        //will be added on to the teamPlayers array list.
-        //This if statement runs if the type equals WARRIOR.
-        if (type.equals("WARRIOR")) {
-            System.out.print("Enter defense level (0 - 120): ");
-            String genre = scanner.nextLine();
             //Here the program uses a try and catch statement for input validation.
-            boolean validDefense = false;
+            boolean validLevel = false;
 
-            while (validDefense == false) {
+            while (validLevel == false) {
                 try {
-                     defense = scanner.nextInt();
+                    health = scanner.nextInt();
 
-                    if ((defense > 0) && (defense < 121)) {
-                        validDefense = true;
+                    if ((health > 0) && (health < 121)) {
+                        validLevel = true;
+                    } else {
+                        System.out.print("Please enter a valid health level between (0 - 120): ");
                     }
-                    else {
-                        System.out.print("Please enter a valid defense level between (0 - 120): ");
-                    }
-                }
-                catch (InputMismatchException exception) {
-                    System.out.print("Please enter a valid health level: ");
+                } catch (InputMismatchException exception) {
+                    System.out.print("Please enter a valid health level between (0 - 120): ");
                     scanner.nextLine();
                 }
 
@@ -303,56 +244,110 @@ public class Main{
 
             scanner.nextLine();
 
-            //The program adds on a song array media item object because the type was equal
-            //to SONG and specifically adds on the information of genre.
-            teamPlayers.add(new Warrior(type, name, health, power, defense));
+            //Here the program asks the user for the character's health level
+            System.out.print("Enter the character's attack power (0 - 120): ");
 
-            //Here this print statement tells the user that their song was successfully
-            //added to the mediaItems list.
-            System.out.println("\n Warrior character added successfully! \n");
-        }
+            //Here the program uses a try and catch statement for input validation.
+            boolean validPower = false;
 
-        //Here the program runs if the type is MAGE because that is the only other
-        //option due to input validation earlier in the program.
-        else {
-            //Here the program uses a try and catch statementfor input validation.
-            System.out.print("Enter Mana level (0 - 120): ");
-
-
-            boolean validMana = false;
-
-            while (validMana == false) {
+            while (validPower == false) {
                 try {
-                    mana = scanner.nextInt();
+                    power = scanner.nextInt();
 
-                    if ((mana > 0) && (mana < 120)) {
-                        mana = true;
+                    if ((power > 0) && (power < 121)) {
+                        validPower = true;
+                    } else {
+                        System.out.print("Please enter a valid attack power between (0 - 120): ");
                     }
-                    else {
+                } catch (InputMismatchException exception) {
+                    System.out.print("Please enter a valid attack power between (0 - 120): ");
+                    scanner.nextLine();
+                }
+
+            }
+
+            scanner.nextLine();
+
+
+            //Here the program uses an if else statement to determine what additional
+            // BattleCharacter type information needs to be gathered from the user that
+            //will be added on to the teamPlayers array list.
+            //This if statement runs if the type equals WARRIOR.
+            if (type.equals("WARRIOR")) {
+                System.out.print("Enter defense level (0 - 120): ");
+                //Here the program uses a try and catch statement for input validation.
+                boolean validDefense = false;
+
+                while (validDefense == false) {
+                    try {
+                        defense = scanner.nextInt();
+
+                        if ((defense > 0) && (defense < 121)) {
+                            validDefense = true;
+                        } else {
+                            System.out.print("Please enter a valid defense level between (0 - 120): ");
+                        }
+                    } catch (InputMismatchException exception) {
+                        System.out.print("Please enter a valid health level: ");
+                        scanner.nextLine();
+                    }
+
+                }
+
+                scanner.nextLine();
+
+                //The program adds on a song array media item object because the type was equal
+                //to SONG and specifically adds on the information of genre.
+                teamPlayers.add(new Warrior(type, name, health, power, defense));
+
+                //Here this print statement tells the user that their song was successfully
+                //added to the mediaItems list.
+                System.out.println("\n Warrior character added successfully! \n");
+            }
+
+            //Here the program runs if the type is MAGE because that is the only other
+            //option due to input validation earlier in the program.
+            else {
+                //Here the program uses a try and catch statementfor input validation.
+                System.out.print("Enter Mana level (0 - 120): ");
+
+
+                boolean validMana = false;
+
+                while (validMana == false) {
+                    try {
+                        mana = scanner.nextInt();
+
+                        if ((mana > 0) && (mana < 120)) {
+                            validMana = true;
+                        } else {
+                            System.out.print("Please enter a valid mana level (1 - 120): ");
+                        }
+                    } catch (InputMismatchException exception) {
                         System.out.print("Please enter a valid mana level (1 - 120): ");
+                        scanner.nextLine();
                     }
                 }
-                catch (InputMismatchException exception) {
-                    System.out.print("Please enter a valid mana level (1 - 120): ");
-                    scanner.nextLine();
-                }
+
+
+                scanner.nextLine();
+
+
+                //The program adds on a album media item array object because the type
+                // is technically equal to ALBUM and specifically adds on the information
+                // of how many tracks are in the album .
+                teamPlayers.add(new Mage(type, name, health, power, mana));
+
+                //Here this print statement tells the user that their album media item
+                // was successfully added to the media items list.
+                System.out.println("\n Mage character added successfully! \n");
+
+
             }
-
-
-            scanner.nextLine();
-
-
-            //The program adds on a album media item array object because the type
-            // is technically equal to ALBUM and specifically adds on the information
-            // of how many tracks are in the album .
-            teamPlayers.add(new Mage(type, name, power, health, mana));
-
-            //Here this print statement tells the user that their album media item
-            // was successfully added to the media items list.
-            System.out.println("\n Mage character added successfully! \n");
-
         }
-
+        else {
+            System.out.println("Your team is full! You can only have 10 characters.");
+        }
     }
 
 
@@ -364,7 +359,7 @@ public class Main{
      *
      */
 
-    public static void BattleOpponent(ArrayList<BattleCharacter> teamPlayers) {
+    public static void battleOpponent(ArrayList<BattleCharacter> teamPlayers) {
 
     }
 
@@ -410,7 +405,7 @@ public class Main{
                 else {
                     //Here the current team player is converted into an Mage object
                     //so that the program can access the mage-specific information.
-                    Mage mage = (Mage) mage.get(i);
+                    Mage mage = (Mage) teamPlayers.get(i);
 
                     //Here the program writes the mage information into the file using
                     //the required format of TYPE|Name|Health|Power|Mana.
@@ -448,7 +443,7 @@ public class Main{
 
             //Here a while loop reads each line from the collection.txt file
             //until there are no more lines to read.
-            while (input.hasNextLine()) {
+            while (input.hasNextLine() && teamPlayers.size() < 10) {
                 String line = input.nextLine();
 
                 //Here the split() method separates the teamPlayer information
@@ -473,6 +468,10 @@ public class Main{
 
                     //Here the new Album object is added to the mediaItems ArrayList.
                     teamPlayers.add(mage);
+                }
+
+                if ((teamPlayers.size() == 10) && input.hasNextLine()){
+                    System.out.println("Your team is full! Not all characters could be loaded.");
                 }
             }
 

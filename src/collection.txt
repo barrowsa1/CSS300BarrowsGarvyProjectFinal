@@ -1,0 +1,6 @@
+Warrior|Ava|120|25|10
+Mage|Thomas|100|30|15
+Warrior|Jasi|200|45|20
+Warrior|Ally|180|60|23
+Mage|Jake|98|20|37
+Mage|Levi|110|30|55
